@@ -1,14 +1,28 @@
 def conta_frequencias(lista):
-    pass
+    frequencias = {}
+    for item in lista:
+        frequencias[item] = frequencias.get(item, 0) + 1
+    return frequencias
 
 
 def hash_soma(palavra, tamanho):
-    pass
+    soma_caracteres = sum(ord(caractere) for caractere in palavra)
+    return soma_caracteres % tamanho
 
 
 def gavetas_com_colisao(palavras, tamanho):
-    pass
+    tabela = [[] for _ in range(tamanho)]
+    
+    for palavra in palavras:
+        indice = hash_soma(palavra, tamanho)
+        tabela[indice].append(palavra)
+        
+    return tabela
 
 
 def mais_frequente(lista):
-    pass
+    if not lista:
+        return None
+        
+    frequencias = conta_frequencias(lista)
+    return max(frequencias, key=frequencias.get)
